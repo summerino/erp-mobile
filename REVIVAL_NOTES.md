@@ -10,3 +10,10 @@
 - **Problems found in that check and fixed.** Screens with long text spilled past the screen edge, because CSS grid columns grew to fit their content; every grid now uses `minmax(0, 1fr)`. The delivery screen showed "planned 0" because it read the free-goods quantity; it now shows ordered plus free goods. The customer home showed a negative credit in red for customers with limit 0, which the ERP treats as no limit; it now says "Tanpa limit".
 - **Guesses, not checked against the ERP team.** Customers order in the selling unit only, in IDR, and invoice-level promotions are not shown.
 - **Not built yet.** Attendance detail, grouped sales history, promo budgets.
+
+## 2026-12-10: Live
+
+- URL: https://erp-mobile.verano.workers.dev (Cloudflare Workers Builds, connected to this repo; every push to `main` deploys).
+- The build settings live in `.env.production` (API URL, demo password, banner). None of them is secret, and the Workers create page had no field for build variables.
+- The live API allows this origin: `Cors__AllowedOrigins` on the Container App now lists both the web frontend and this app (revision 0000023).
+- Checked live: all three demo logins, and every GET endpoint the app calls answers 200 or 204 for its role. Today's route, deliveries and promotions stay empty until the daily reset runs the new seed (03:00 Jakarta).
