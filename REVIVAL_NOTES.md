@@ -16,4 +16,4 @@
 - URL: https://erp-mobile.verano.workers.dev (Cloudflare Workers Builds, connected to this repo; every push to `main` deploys).
 - The build settings live in `.env.production` (API URL, demo password, banner). None of them is secret, and the Workers create page had no field for build variables.
 - The live API allows this origin: `Cors__AllowedOrigins` on the Container App now lists both the web frontend and this app (revision 0000023).
-- Checked live: all three demo logins, and every GET endpoint the app calls answers 200 or 204 for its role. Today's route, deliveries and promotions stay empty until the daily reset runs the new seed (03:00 Jakarta).
+- Checked live: all three demo logins, and every GET endpoint the app calls answers 200 or 204 for its role. After a manual demo reset (the first run of its new restart step on Azure, which passed), the live data has today's route, a purchase order, delivery plan and transfer for the warehouse, the payment methods, and the 5% promotion.
