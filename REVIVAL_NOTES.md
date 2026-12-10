@@ -1,0 +1,12 @@
+# Revival notes: erp-mobile
+
+## 2026-12-10: First version
+
+- **Why a separate app.** The ERP API had mobile endpoints for salesmen, warehouse staff and customers, but no app used them. Instead of deleting them, this repo is one small app with three roles that share a login screen.
+- **Stack.** Vue 3 and Vite, built as a PWA (an installable web app) with a hand-written manifest and service worker. No UI library: the Laras brand tokens from the web frontend's DESIGN.md are plain CSS in `src/styles.css`. Hosted as static assets on Cloudflare Workers.
+- **Build on Windows.** Smart App Control blocks Vite's native binaries on the dev machine, so builds and the dev server run in `node:24-alpine` in Docker.
+- **API fixes this needed** are in erp-api (see its notes for 2026-12-10): wrong login type for warehouse staff, stock math, promo filters, ownership checks, the missing customer order code format, and seed data.
+- **Browser check, 375px wide, on localhost.** Salesman: check-in without GPS, order with the 5% promo, collecting an overdue invoice, finishing the visit; the route then shows it done. Warehouse: loading a delivery plan with a signature. Customer: catalogue, cart with the promo, order sent, invoices, promos.
+- **Problems found in that check and fixed.** Screens with long text spilled past the screen edge, because CSS grid columns grew to fit their content; every grid now uses `minmax(0, 1fr)`. The delivery screen showed "planned 0" because it read the free-goods quantity; it now shows ordered plus free goods. The customer home showed a negative credit in red for customers with limit 0, which the ERP treats as no limit; it now says "Tanpa limit".
+- **Guesses, not checked against the ERP team.** Customers order in the selling unit only, in IDR, and invoice-level promotions are not shown.
+- **Not built yet.** Attendance detail, grouped sales history, promo budgets.
